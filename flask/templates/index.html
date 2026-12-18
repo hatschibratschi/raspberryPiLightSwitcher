@@ -10,7 +10,7 @@
             font-family: 'Orbitron', sans-serif; /* Futuristic font */
             text-align: center; /* Center the content */
             margin: 0;
-            padding: 0;
+            padding: 0 0 180px; /* keep content clear of the fixed shutdown button */
         }
 
         h1 {
@@ -83,6 +83,62 @@
             margin: 20px 0;
         }
 
+        /* Radio alarm switch */
+        .alarm-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            padding: 20px 30px 20px 20px;
+            background: #1a1a1a;
+            color: #00ffcc;
+            box-shadow: 0 0 15px #333;
+        }
+
+        .alarm-switch:hover {
+            background: #1a1a1a;
+            box-shadow: 0 0 25px #555;
+        }
+
+        .alarm-switch .track {
+            position: relative;
+            width: 120px;
+            height: 60px;
+            border-radius: 30px;
+            background: #333;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .alarm-switch .knob {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #888;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .alarm-switch.on .track {
+            background: linear-gradient(45deg, #00ffcc, #0077ff);
+            box-shadow: 0 0 20px #00ffcc, 0 0 40px #0077ff;
+        }
+
+        .alarm-switch.on .knob {
+            left: 65px;
+            background: #0d0d0d;
+        }
+
+        .alarm-switch.off .label {
+            color: #ff007f;
+            text-shadow: 0 0 10px #ff007f;
+        }
+
+        .alarm-times {
+            font-size: 1em;
+            opacity: 0.7;
+        }
+
         .bottom-button {
             position: fixed;
             bottom: 20px; /* Distance from the bottom of the viewport */
@@ -101,6 +157,16 @@
     <form action="/powerOff" method="post">
         <button type="submit">Lights OFF</button>
     </form>
+    <h2>Radio Alarm</h2>
+    <form action="/alarmToggle" method="post">
+        <button type="submit" class="alarm-switch {{ 'on' if alarm_on else 'off' }}">
+            <span class="track"><span class="knob"></span></span>
+            <span class="label">{{ 'ON' if alarm_on else 'OFF' }}</span>
+        </button>
+    </form>
+    {% if alarm_times %}
+    <p class="alarm-times">{{ alarm_times | join(' &middot; ') | safe }}</p>
+    {% endif %}
     <form action="/shutdownPi" method="post" class="bottom-button">
 	<p>&#9940; red zone &#9940;</p>
         <button type="submit">Power Off Pi</button>
